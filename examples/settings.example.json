@@ -1,0 +1,34 @@
+{
+  "pi-auto-approve": {
+    "enabled": true,
+    "judge": {
+      "baseUrl": "http://localhost:11434/v1",
+      "apiKeyEnv": "JUDGE_API_KEY",
+      "model": "llama3.1:8b",
+      "timeoutMs": 8000,
+      "temperature": 0
+    },
+    "tools": ["bash", "write", "edit"],
+    "allowlist": [
+      "^tool=bash\\ncommand=git (status|diff|log)",
+      "^tool=bash\\ncommand=ls ",
+      "^tool=bash\\ncommand=cat ",
+      "^tool=bash\\ncommand=npm (test|run build|run lint)"
+    ],
+    "blocklist": [
+      "\\brm\\s+(-rf?|--recursive)\\s+/(\\s|$)",
+      "\\bsudo\\b",
+      "\\.env\\b",
+      "\\bcurl\\b[^|]*\\|\\s*(sh|bash)\\b"
+    ],
+    "fallback": "deny",
+    "cacheTtlMs": 600000,
+    "notify": true,
+    "log": {
+      "enabled": true,
+      "file": "~/.pi/agent/logs/pi-auto-approve.jsonl",
+      "rotate": "daily",
+      "includeInput": "masked"
+    }
+  }
+}

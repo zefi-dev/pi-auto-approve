@@ -1,0 +1,22 @@
+{
+  "name": "pi-auto-approve",
+  "version": "0.1.0",
+  "description": "Auto-approve pi tool calls (bash/write/edit) using a judge LLM. Logs every decision to a JSONL file.",
+  "keywords": ["pi-package"],
+  "license": "MIT",
+  "main": "src/index.ts",
+  "type": "module",
+  "files": [
+    "src",
+    "README.md",
+    "examples"
+  ],
+  "dependencies": {},
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "pi": {
+    "extensions": ["./src/index.ts"]
+  }
+}
